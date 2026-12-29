@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f2">
+  <title>Passenger Counter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Waycount home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 17.5h16M6.5 17.5v-5.2a5.5 5.5 0 0 1 11 0v5.2M9 8.5V6.8a3 3 0 0 1 6 0v1.7M9 13.5h.01M15 13.5h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 20h17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        <span>waycount</span>
+      </a>
+      <span class="status"><span class="status-dot"></span> LIVE SESSION</span>
+    </header>
+
+    <section class="counter-card" aria-labelledby="page-title">
+      <div class="card-topline"><span class="eyebrow">YOUR DAILY SNAPSHOT</span><span class="date" id="today-date"></span></div>
+      <div class="heading-row">
+        <div>
+          <p class="welcome">Keep things moving.</p>
+          <h1 id="page-title">Passenger<br>counter<span>.</span></h1>
+        </div>
+        <div class="people-art" aria-hidden="true">
+          <span class="sun"></span>
+          <span class="person person-back"></span><span class="person person-front"></span>
+          <span class="art-ground"></span>
+        </div>
+      </div>
+
+      <div class="count-panel">
+        <div class="count-label"><span class="count-icon" aria-hidden="true">↗</span> TOTAL PASSENGERS</div>
+        <output class="count" id="count" aria-live="polite" aria-atomic="true">0</output>
+        <p class="count-hint">Count each person as they board</p>
+      </div>
+
+      <div class="actions">
+        <button class="button button-decrement" id="decrement-button" type="button">
+          <span class="minus" aria-hidden="true">−</span> Decrement
+        </button>
+        <button class="button button-increment" id="increment-button" type="button">
+          <span class="plus" aria-hidden="true">+</span> Increment
+        </button>
+        <button class="button button-save" id="save-button" type="button">
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4 3.5h10l2.5 2.5v10.5H3.5v-13H4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M6.5 3.5v5h7v-5M6.5 16.5v-5h7v5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          Save count
+        </button>
+      </div>
+      <p class="save-feedback" id="save-feedback" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="saved-section" aria-labelledby="saved-title">
+      <div class="section-heading">
+        <div><span class="eyebrow">RECENT ACTIVITY</span><h2 id="saved-title">Saved counts</h2></div>
+        <span class="entry-count" id="entry-count">0 entries</span>
+      </div>
+      <div class="saved-list" id="saved-list">
+        <div class="empty-state" id="empty-state">
+          <span class="empty-icon" aria-hidden="true">↳</span>
+          <span>Your saved counts will show up here.</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>Small counts make a big picture. <span>✳</span></footer>
+  </main>
+</body>
+</html>
